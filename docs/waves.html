@@ -78,7 +78,7 @@
 
     <section class="waves-family">
       <h2>Layered &amp; modulated</h2>
-      <p>Two or more sines multiplied, added, or modulated. More personality, still smooth.</p>
+      <p>Two or more sines multiplied, added, or modulated.</p>
       <div class="wave-cards">
         <article class="wave-card"><div class="wave-canvas" data-wv="wave" data-wave="squared sine"></div><div class="wave-meta"><div class="idx">13</div><div class="name">squared sine</div><div class="formula">sq(sin(x*.1))*.25</div><div class="tags"><span class="tag">gentle</span><span class="tag closing">closing</span><span class="tag period">T 31.42</span></div></div></article>
         <article class="wave-card"><div class="wave-canvas" data-wv="wave" data-wave="bumpy sine"></div><div class="wave-meta"><div class="idx">14</div><div class="name">bumpy sine</div><div class="formula">sin(x*.1)*.25 + sin(x*.5)*.1</div><div class="tags"><span class="tag">gentle</span><span class="tag closing">closing</span><span class="tag period">T 62.83</span></div></div></article>
@@ -104,7 +104,7 @@
 
     <section class="waves-family">
       <h2>Chaos &amp; special</h2>
-      <p>Things break loose: tangents, noise, logarithm, random. Most are flagged <em>harsh</em>: they use a seeded PRNG or a non-trig function with surprising spikes.</p>
+      <p>Tangents, noise, logarithms and random values. Most are flagged <em>harsh</em>: they use a seeded PRNG or a non-trig function with surprising spikes.</p>
       <div class="wave-cards">
         <article class="wave-card"><div class="wave-canvas" data-wv="wave" data-wave="up down noise"></div><div class="wave-meta"><div class="idx">16</div><div class="name">up down noise</div><div class="formula">x*sin(x*.1) % .5</div><div class="tags"><span class="tag harsh">harsh</span><span class="tag period">T &mdash;</span></div></div></article>
         <article class="wave-card"><div class="wave-canvas" data-wv="wave" data-wave="shake out"></div><div class="wave-meta"><div class="idx">22</div><div class="name">shake out</div><div class="formula">sin(log(sq(min(abs(x)%62.8319,62.8319-abs(x)%62.8319))+1)*3)*.5</div><div class="tags"><span class="tag">gentle</span><span class="tag closing">closing</span><span class="tag period">T 62.83</span></div></div></article>
@@ -121,11 +121,11 @@
     <section class="period-section" id="periodicity">
       <h2>Periodicity</h2>
       <p>A wave is <em>periodic</em> when there is a distance <code class="inl">T</code> such that <code class="inl">wave(x) == wave(x + T)</code> for every <code class="inl">x</code>. That distance is the wave's <strong>period</strong>. Knowing it lets you close a shape cleanly: sample a wave around a ring over an integer number of periods and the last point lands exactly on the first - no seam.</p>
-      <p><strong>Why <code class="inl">62.83</code> and not <code class="inl">360</code>?</strong> <code class="inl">wave(x)</code> treats <code class="inl">x</code> as a generic coordinate - the same mental model as <code class="inl">noise(x)</code> - not an angle. Nine of the 35 waves are not sine-based at all (<code class="inl">square</code>, <code class="inl">triangle</code>, <code class="inl">ramp</code>, <code class="inl">noise</code>…), so radians would be meaningless for them.</p>
+      <p><strong>Period coordinates.</strong> <code class="inl">wave(x)</code> treats <code class="inl">x</code> as a generic coordinate - the same mental model as <code class="inl">noise(x)</code> - not an angle. Nine of the 35 waves are not sine-based at all (<code class="inl">square</code>, <code class="inl">triangle</code>, <code class="inl">ramp</code>, <code class="inl">noise</code>…), so radians would be meaningless for them.</p>
       <p>Every period value was <strong>measured</strong>, not derived: the periodicity harness in the p5.waves repo samples each wave, finds the smallest <code class="inl">T</code> where the mean error between <code class="inl">wave(x)</code> and <code class="inl">wave(x + T)</code> stays below 0.002, then confirms with multiples. vanilla.waves produces numerically identical output, so the same periods hold.</p>
 
       <h3>Closed-ring recipe (canvasless)</h3>
-      <p>No <code class="inl">&lt;canvas&gt;</code>, no <code class="inl">beginShape</code> - build an SVG path. The integer <code class="inl">lobes</code> is the only thing you tune. Read the sweep straight off the sampler with <code class="inl">.period</code> so a shifting ring never tears its seam (see the <a href="guide.html#closing">guide</a>).</p>
+      <p>Build an SVG path from the sampled values. Set an integer <code class="inl">lobes</code> count and read the sweep from <code class="inl">sampler.period</code>. Use the closing group when shifting; its periods are measured approximations (see the <a href="guide.html#closing">guide</a>).</p>
       <pre class="code-block"><span class="c">// A closed wobble ring in SVG. No visible seam.</span>
 <span class="k">const</span> ring = VanillaWaves.createSampler({
   group: <span class="s">'closing'</span>, shift: <span class="k">true</span>, amplitude: 30
@@ -161,7 +161,7 @@ path.setAttribute(<span class="s">'d'</span>, d + <span class="s">'Z'</span>);  
         <li><strong>Periodic</strong> - a number. Use any integer multiple of it as your sweep.</li>
         <li><strong>&mdash;</strong> - quasi-periodic (incommensurate rhythms) or non-periodic (growing amplitude, Perlin noise, random branches). Close with a soft blend back to the starting value instead.</li>
       </ul>
-      <p>Want a shape that stays closed <em>while shifting</em> between formulas? Use <code class="inl">group: 'closing'</code> - a pool of 19 waves that all share the base period <code class="inl">62.8319</code> - and read the sweep from <code class="inl">sampler.period</code>. See <a href="guide.html#closing">Closing shapes</a> in the guide.</p>
+      <p>For a shape that stays closed <em>while shifting</em> between formulas, use <code class="inl">group: 'closing'</code> - a pool of 19 waves that all share the base period <code class="inl">62.8319</code> - and read the sweep from <code class="inl">sampler.period</code>. See <a href="guide.html#closing">Closing shapes</a> in the guide.</p>
     </section>
   
   <nav class="page-nav" aria-label="Page navigation">

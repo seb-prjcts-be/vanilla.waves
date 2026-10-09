@@ -31,7 +31,7 @@
 
   <main class="wrap">
     <h1>guide</h1>
-    <p class="intro">Everything you need to use <strong>vanilla.waves</strong> - the wave dialect with no p5 and no <code class="inl">&lt;canvas&gt;</code>. The math mirrors <a href="https://seb-prjcts-be.github.io/p5.waves/" target="_blank" rel="noopener">p5.waves</a> v3.6.0 exactly; on top of it sits a tiny DOM engine that drives plain HTML.</p>
+    <p class="intro">Use <code class="inl">wave()</code> for a value, <code class="inl">createSampler()</code> for repeated samples, or the DOM engine to update HTML elements.</p>
 
     <div class="quicklinks">
       <a class="chip" href="#install">Install</a>
@@ -53,22 +53,20 @@
     <h2 id="install">Install</h2>
     <p>vanilla.waves is a single file with no runtime dependencies. No npm, no bundler, no build step.</p>
 
-    <h3>Route A: CDN (jsDelivr)</h3>
-    <p>One tag pulls the math (<code class="inl">waves-core.js</code>) plus the DOM engine (<code class="inl">engine.js</code>):</p>
+    <h3>CDN (jsDelivr)</h3>
+    <p>The pinned version keeps updates from changing your page unexpectedly. This script includes the math (<code class="inl">waves-core.js</code>) plus the DOM engine (<code class="inl">engine.js</code>):</p>
     <pre class="code-block">&lt;script src="https://cdn.jsdelivr.net/gh/seb-prjcts-be/vanilla.waves@v0.3.1/vanilla.waves.min.js"&gt;&lt;/script&gt;</pre>
 
-    <h3>Route B: Local</h3>
-    <p>Copy <code class="inl">vanilla.waves.min.js</code> (or <code class="inl">vanilla.waves.js</code> for the readable build) next to your HTML and point a <code class="inl">&lt;script&gt;</code> at it. Want <em>only</em> the math, no engine? Load <code class="inl">waves-core.js</code> on its own.</p>
+    <h3>Local</h3>
+    <p>Copy <code class="inl">vanilla.waves.min.js</code> (or the readable <code class="inl">vanilla.waves.js</code>) next to your HTML and point a <code class="inl">&lt;script&gt;</code> at it. For the math alone, load <code class="inl">waves-core.js</code>.</p>
 
-    <h3>Route C: ES module</h3>
-    <p>Using a bundler, or a module-based renderer like three.js? <code class="inl">waves-core.mjs</code> is the module entry on the math:</p>
+    <h3>ES module</h3>
+    <p>Import <code class="inl">waves-core.mjs</code> when using a bundler or a module-based renderer such as three.js:</p>
     <pre class="code-block">import { createSampler, wave } from './waves-core.mjs';</pre>
-    <p>It holds no formulas of its own: it imports <code class="inl">waves-core.js</code> for its side effect and re-exports it, so there is exactly one copy of the canonical math and the module layer cannot drift from it. Works in the browser, in Node and in bundlers, and it leaves the globals in place so both routes can coexist on one page. The DOM engine is <em>not</em> part of it, being browser-only and self-initialising. Full detail on the <a href="interop.html#esm">Interop page</a>.</p>
-    <div class="callout"><p><span class="note">on the CDN</span> From <code class="inl">v0.3.1</code> the module entry ships on jsDelivr too: <code class="inl">import { createSampler, wave } from 'https://cdn.jsdelivr.net/gh/seb-prjcts-be/vanilla.waves@v0.3.1/waves-core.mjs';</code> Or copy it locally for a fully offline, zero-dependency setup.</p></div>
+    <p>The module works in browsers, Node and bundlers. It exposes the math; load the script bundle when you also need the DOM engine. See the <a href="interop.html#esm">module details</a> for its exports and limits.</p>
+    <p><strong>On the cdn.</strong> From <code class="inl">v0.3.1</code> the module entry ships on jsDelivr too: <code class="inl">import { createSampler, wave } from 'https://cdn.jsdelivr.net/gh/seb-prjcts-be/vanilla.waves@v0.3.1/waves-core.mjs';</code> Or copy it locally for a fully offline, zero-dependency setup.</p>
 
-    <div class="callout">
-      <p><span class="note">global</span> The library exposes <code class="inl">VanillaWaves</code> (alias <code class="inl">vWaves</code>, and <code class="inl">Waves</code> as a drop-in when p5.waves isn't present).</p>
-    </div>
+    <p><strong>Global.</strong> The library exposes <code class="inl">VanillaWaves</code> (alias <code class="inl">vWaves</code>, and <code class="inl">Waves</code> as a drop-in when p5.waves isn't present).</p>
 
     <!-- FIRST ELEMENT -->
     <h2 id="engine">Your first element</h2>
@@ -93,20 +91,20 @@
   });
   <span class="c">// auto-inits on DOMContentLoaded; call VanillaWaves.init() after adding nodes</span>
 &lt;/script&gt;</pre>
-    <div class="callout"><p>Types must be registered <strong>before</strong> the engine's auto-init (DOMContentLoaded). If you register or add nodes later, call <code class="inl">VanillaWaves.init()</code> again - it skips elements already wired.</p></div>
+    <p>Types must be registered <strong>before</strong> the engine's auto-init (DOMContentLoaded). If you register or add nodes later, call <code class="inl">VanillaWaves.init()</code> again - it skips elements already wired.</p>
 
     <!-- THE MATH -->
     <h2 id="math">The math: three ways to call it</h2>
 
-    <h3>1. Lazy: <code class="inl">wave(y)</code></h3>
+    <h3>1. Default wave: <code class="inl">wave(y)</code></h3>
     <p>One argument. A deterministic value from seed 0 at amplitude 100. Same input, same output.</p>
     <pre class="code-block">const v = VanillaWaves.wave(x);   <span class="c">// amplitude 100, wave picked by seed 0</span></pre>
 
-    <h3>2. Quick: by name or seed</h3>
+    <h3>2. by name or seed</h3>
     <pre class="code-block">const a = VanillaWaves.wave(x, 'mountain peaks');  <span class="c">// by name</span>
 const b = VanillaWaves.wave(x, 42);                <span class="c">// by seed (deterministic pick)</span></pre>
 
-    <h3>3. Full control: options object</h3>
+    <h3>3. Options object</h3>
     <pre class="code-block">const y = VanillaWaves.wave(x, {
   wave: 'bumpy sine',
   amplitude: 80,
@@ -120,7 +118,7 @@ const b = VanillaWaves.wave(x, 42);                <span class="c">// by seed (d
     <h2 id="options">Options</h2>
     <p>Every option, its default, and what it does. All are optional.</p>
 
-    <h3>Start here</h3>
+    <h3>Wave, amplitude and time</h3>
     <table class="opts-table">
       <thead><tr><th>Option</th><th>Default</th><th class="desc">Description</th></tr></thead>
       <tbody>
@@ -132,18 +130,18 @@ const b = VanillaWaves.wave(x, 42);                <span class="c">// by seed (d
       </tbody>
     </table>
 
-    <h3>Level up</h3>
+    <h3>Phase, range, mix and group</h3>
     <table class="opts-table">
       <thead><tr><th>Option</th><th>Default</th><th class="desc">Description</th></tr></thead>
       <tbody>
         <tr><td>phase</td><td>0</td><td class="desc">Added to x before evaluation. Shifts the wave horizontally.</td></tr>
-        <tr><td>range</td><td>null</td><td class="desc"><code class="inl">[lo, hi]</code> - map output to this range instead of amplitude scaling. Great for opacity 0–1, hue 0–360, etc.</td></tr>
+        <tr><td>range</td><td>null</td><td class="desc"><code class="inl">[lo, hi]</code> - map output to this range instead of amplitude scaling. Use for opacity 0–1, hue 0–360, etc.</td></tr>
         <tr><td>mix</td><td>0.5</td><td class="desc">Morph position (0…1) when two waves are set.</td></tr>
         <tr><td>group</td><td>'all'</td><td class="desc"><code class="inl">'gentle'</code>, <code class="inl">'harsh'</code>, <code class="inl">'closing'</code>, <code class="inl">'ghost'</code> (curated closing subset that stays clean when you plot a wave against a delayed copy of itself), <code class="inl">'all'</code>, or an array of names. Restricts which waves seed/shift can pick.</td></tr>
       </tbody>
     </table>
 
-    <h3>Go deeper</h3>
+    <h3>Shift and wild mode</h3>
     <table class="opts-table">
       <thead><tr><th>Option</th><th>Default</th><th class="desc">Description</th></tr></thead>
       <tbody>
@@ -156,8 +154,8 @@ const b = VanillaWaves.wave(x, 42);                <span class="c">// by seed (d
     </table>
 
     <!-- SAMPLER -->
-    <h2 id="sampler">createSampler(): cache for tight loops</h2>
-    <p>Calling <code class="inl">wave(x, opts)</code> hundreds of times per frame re-resolves the wave, group, and stats every call. <code class="inl">createSampler()</code> resolves all of that once and hands you a fast <code class="inl">sample()</code>.</p>
+    <h2 id="sampler">Repeated sampling with createSampler()</h2>
+    <p>Calling <code class="inl">wave(x, opts)</code> hundreds of times per frame re-resolves the wave, group, and stats every call. <code class="inl">createSampler()</code> resolves all of that once and provides a reusable <code class="inl">sample()</code>.</p>
     <pre class="code-block">const s = VanillaWaves.createSampler({
   shift: true,
   group: 'gentle',
@@ -185,7 +183,7 @@ const v = s.sample(x, t);   <span class="c">// position + time</span></pre>
 
     <!-- SHIFT -->
     <h2 id="shift">Wave shift</h2>
-    <p>The killer feature: set <code class="inl">shift: true</code> and the library picks a wave, holds it for <code class="inl">shiftInterval</code> seconds, then morphs into the next over <code class="inl">shiftDuration</code> seconds. Forever.</p>
+    <p>Set <code class="inl">shift: true</code> to let the library pick a wave, hold it for <code class="inl">shiftInterval</code> seconds, then blend into the next over <code class="inl">shiftDuration</code> seconds. It repeats while you keep sampling.</p>
     <pre class="code-block">const s = VanillaWaves.createSampler({
   shift: true,
   shiftInterval: 2,    <span class="c">// hold each wave 2s</span>
@@ -198,19 +196,19 @@ s.waveName;    <span class="c">// "mountain peaks"</span>
 s.targetName;  <span class="c">// "batman" (what's coming next)</span>
 s.shifting;    <span class="c">// true while morphing</span>
 s.mix;         <span class="c">// 0 → 1 during the morph</span></pre>
-    <div class="callout"><p><span class="note">note</span> Shift is <strong>not</strong> deterministic across page loads: a per-session random offset is mixed in, so the same seed yields a different <em>sequence</em> each reload (identical within one session). This is faithful to p5.waves and intentional - the per-load variation is richer than a fixed one.</p></div>
+    <p><strong>Note.</strong> Shift is <strong>not</strong> deterministic across page loads: a per-session random offset is mixed in, so the same seed yields a different <em>sequence</em> each reload (identical within one session). This follows the p5.waves behaviour.</p>
 
     <!-- CLOSING -->
     <h2 id="closing">Closing shapes</h2>
-    <p>When you sweep a wave around a ring, the last point rarely lands on the first - you get an ugly seam. The fix is to sweep over an integer multiple of the wave's <strong>period</strong>: the x-distance over which <code class="inl">wave(x)</code> repeats. Every periodic wave has a measured period, listed on the <a href="waves.html#periodicity">Waves page</a>.</p>
-    <p>Shift and closed shapes normally fight: a ring tears its seam open the moment it lands on a new wave, because every formula has its own period. The <code class="inl">'closing'</code> pool ends that - its 19 waves all share one base period (<code class="inl">62.8319</code> = <code class="inl">2π/0.1</code>), so a sweep of <code class="inl">sampler.period × lobes</code> closes seamlessly through every transition.</p>
+    <p>When you sample a wave around a ring, the last point may differ from the first. Sweep over an integer multiple of the wave's period, the x-distance over which <code class="inl">wave(x)</code> repeats. Measured periods are listed on the <a href="waves.html">Waves page</a>.</p>
+    <p>Waves can have different periods, which makes a ring harder to close during a shift. The <code class="inl">'closing'</code> pool contains 19 waves with a shared base period (<code class="inl">62.8319</code> = <code class="inl">2π/0.1</code>). Use <code class="inl">sampler.period × lobes</code> for the sweep. These periods are measured approximations; see the experimental note below.</p>
     <pre class="code-block"><span class="c">// Read the sweep straight off the sampler.</span>
 const ring = VanillaWaves.createSampler({
   shift: true, group: 'closing', amplitude: 30
 });
 const sweep = ring.period * 8;   <span class="c">// 8 lobes, holds across every shift</span></pre>
     <p><code class="inl">sampler.period</code> returns the current wave's measured period (the shared base period for a closing pool, <code class="inl">null</code> for non-periodic waves). Full canvasless SVG-ring recipe on the <a href="waves.html#periodicity">Waves page</a>.</p>
-    <div class="callout"><p><span class="note">experimental</span> Period values may drift by ~0.001 in minor versions. Perfect for visuals; not for plotters or anything that gets angry about sub-unit drift.</p></div>
+    <p><strong>Experimental.</strong> Period values may drift by ~0.001 in minor versions. Use these approximate periods for visual work. They are not suitable for plotters or other machines that need exact closure.</p>
 
     <!-- MORPH -->
     <h2 id="morph">Morph between two waves</h2>
@@ -274,11 +272,11 @@ const sweep = ring.period * 8;   <span class="c">// 8 lobes, holds across every 
 
     <!-- PARITY -->
     <h2 id="parity">Parity &amp; drift</h2>
-    <p><code class="inl">waves-core.js</code> is the canonical <code class="inl">p5.waves.js</code> math with only the 8-line p5 prototype hook removed. It tracks p5.waves as the source of truth - bit-identical output, verified across 10,422 parity checks (all 35 waves, morph, range, wild, samplers, shift). A weekly drift-watch compares the two so the port can never silently fall behind. Dialect baseline: <strong>p5.waves v3.6.0</strong>.</p>
+    <p>The math comes from <strong>p5.waves v3.6.0</strong>. The comparison recorded on 2026-07-16 passed 10,422 parity checks. The current <code class="inl">check-parity.mjs</code> runs 8,620 comparisons between the core and generated bundles. See <a href="waves.feature.md">the comparison record</a> for the baseline and drift-watch procedure.</p>
     <p>Time is just a number: you pass <code class="inl">t</code> in seconds - the library never calls a clock itself. So you can scrub time, run faster than real-time, run backwards, or freeze a moment.</p>
 
     <!-- STARTERS -->
-    <h2 id="starters">Copy-paste starters (canvasless)</h2>
+    <h2 id="starters">Starter examples</h2>
 
     <h3>Animated bars</h3>
     <pre class="code-block">&lt;div id="bars" style="display:flex;align-items:flex-end;gap:3px;height:100px"&gt;&lt;/div&gt;

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>vanilla.waves - the wave dialect, without p5 or canvas</title>
-  <meta name="description" content="Pure mathematical waves for DOM objects. A zero-dependency vanilla-JS port of p5.waves: the same 35 wave formulas, plus a tiny DOM engine that drives plain HTML instead of a canvas.">
-  <meta property="og:title" content="vanilla.waves - pure mathematical waves for DOM objects">
-  <meta property="og:description" content="Pure mathematical waves for DOM objects. Bit-identical math to p5.waves v3.6.0, zero dependencies, one shared 30fps DOM loop. No p5, no canvas.">
+  <title>vanilla.waves - waves for HTML elements</title>
+  <meta name="description" content="Use 35 wave formulas and a shared DOM loop to animate HTML elements. A vanilla-JS port of p5.waves with no runtime dependencies.">
+  <meta property="og:title" content="vanilla.waves - waves for HTML elements">
+  <meta property="og:description" content="35 wave formulas from p5.waves and a shared 30 fps DOM loop for HTML elements. No runtime dependencies.">
   <meta property="og:url" content="https://seb-prjcts-be.github.io/vanilla.waves/">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:,">
@@ -40,7 +40,7 @@
     <div class="hero-text">
       <div class="hero-badge">zero-dependency library</div>
       <h1>vanilla<b>.waves</b></h1>
-      <p class="hero-sub"><strong>Pure mathematical waves for DOM objects.</strong> 35 shapes, one function call - no p5, no <code class="inl">&lt;canvas&gt;</code>. Bit-identical math to <a href="https://seb-prjcts-be.github.io/p5.waves/" target="_blank" rel="noopener">p5.waves</a>.</p>
+      <p class="hero-sub">Use the 35 wave formulas to change a bar's height, a colour or an element's position. The math comes from <a href="https://seb-prjcts-be.github.io/p5.waves/" target="_blank" rel="noopener">p5.waves</a>; a shared DOM loop updates your HTML elements.</p>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num">35</span><span class="stat-label">waves</span></div>
         <div class="stat"><span class="stat-num">0</span><span class="stat-label">dependencies</span></div>
@@ -57,8 +57,8 @@
   <section class="section">
     <div class="section-header">
       <div class="section-tag">one dialect, three runtimes</div>
-      <h2>same numbers, <b>no canvas</b></h2>
-      <p>The p5.waves <em>math</em> never actually needed p5 - <code class="inl">wave()</code>, the 35 formulas, the seeded shift engine, all of it is pure <code class="inl">Math.*</code>. vanilla.waves is that canonical core, byte-for-byte, with the p5 hook removed and a tiny DOM engine bolted on.</p>
+      <h2>Math and <b>DOM engine</b></h2>
+      <p><code class="inl">wave()</code> and <code class="inl">createSampler()</code> use the math from p5.waves. vanilla.waves removes the p5 prototype hook and adds a DOM engine.</p>
     </div>
     <div style="max-width:720px;margin:0 auto;">
       <table class="opts-table">
@@ -76,7 +76,7 @@
   <section class="section section-alt">
     <div class="section-header">
       <div class="section-tag">&lt;script&gt; · no build step</div>
-      <h2>drop it in</h2>
+      <h2>Load the library</h2>
       <p>One tag pulls the math plus the DOM engine. Mark an element with <code class="inl">data-wv</code>; one shared 30&nbsp;fps loop animates every marked element and pauses the ones offscreen.</p>
     </div>
     <div style="max-width:760px;margin:0 auto 1.6rem;">
@@ -93,15 +93,15 @@
   <section class="section">
     <div class="section-header">
       <div class="section-tag">canvasless demos</div>
-      <h2>what one loop <b>drives</b></h2>
-      <p>The sampler returns a number; you map it to any DOM property. Height, position, a character, an opacity - all from the same breathing, shifting, morphing motion.</p>
+      <h2>DOM <b>examples</b></h2>
+      <p>The sampler returns a number. You can use it for height, position, a character or opacity.</p>
     </div>
 
     <div class="ex-list">
 
       <div class="ex-block">
         <div class="ex-head"><h3>equalizer</h3><span class="ex-tag">sampler → scaleY</span></div>
-        <p class="lead">Each bar's height is one sampler value read at a different position. The wave shifts through formulas on its own, so the meter never repeats.</p>
+        <p class="lead">Each bar reads the sampler at a different position. With shift enabled, the meter moves between wave formulas.</p>
         <div class="ex-grid">
           <div class="ex-stage"><div class="wv-eq" data-wv="eq" data-seed="4" data-count="22"></div></div>
           <pre class="code-block"><span class="c">// each bar: a sampler value → scaleY</span>
@@ -123,7 +123,7 @@ dot.style.transform = <span class="s">'translateY('</span> + v*38 + <span class=
 
       <div class="ex-block">
         <div class="ex-head"><h3>text loader</h3><span class="ex-tag">wave → character</span></div>
-        <p class="lead">A 4×4 grid where each cell picks a glyph from a wave value. Cheap enough to run dozens at once - the canvasless loader technique.</p>
+        <p class="lead">A 4×4 grid where each cell picks a glyph from a wave value.</p>
         <div class="ex-grid">
           <div class="ex-stage" style="gap:22px;">
             <div class="wv-load" data-wv="load" data-seed="13"></div>
@@ -159,7 +159,7 @@ cell.style.opacity = 0.06 + v * 0.94;</pre>
     <div class="section-header">
       <div class="section-tag">Waves.wave(x, "name")</div>
       <h2>35 shapes, four <b>pools</b></h2>
-      <p>Smooth sines and sharp sawteeth, gentle bumps and noise-flecked chaos - each a tiny formula tuned to drive motion. Here traced live, canvasless, in SVG.</p>
+      <p>The library includes sines, sawteeth, stepped waves and noise-based shapes. These previews trace them live in SVG.</p>
     </div>
     <div class="wave-cards" style="max-width:1000px;margin:0 auto;">
       <article class="wave-card"><div class="wave-canvas" data-wv="wave" data-wave="classic sine"></div><div class="wave-meta"><div class="idx">00</div><div class="name">classic sine</div></div></article>
@@ -178,7 +178,7 @@ cell.style.opacity = 0.06 + v * 0.94;</pre>
   <section class="section">
     <div class="section-header">
       <div class="section-tag">just the math</div>
-      <h2>drive any <b>property</b></h2>
+      <h2>Use your own <b>loop</b></h2>
       <p>Skip the engine entirely if you want. A sampler is one value in, one number out - point it at any DOM property in your own loop.</p>
     </div>
     <div style="max-width:640px;margin:0 auto;">

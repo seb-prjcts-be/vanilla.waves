@@ -31,7 +31,7 @@
 
   <main class="wrap" style="max-width:1000px;">
     <h1>examples</h1>
-    <p class="intro">Six canvasless renderers, all driven by the same shared 30&nbsp;fps loop. Each is a registered element type: <code class="inl">create</code> builds the DOM, <code class="inl">update</code> maps a sampler value onto a property every frame. Everything below is live on this page - no <code class="inl">&lt;canvas&gt;</code> anywhere. The full set lives in <a href="https://github.com/seb-prjcts-be/vanilla.waves/blob/main/docs/waves-demos.js" target="_blank" rel="noopener">waves-demos.js</a>.</p>
+    <p class="intro">Six renderers share the 30&nbsp;fps DOM loop. Each registers a <code class="inl">create</code> function to build its elements and an <code class="inl">update</code> function to change their properties. The examples run on this page; their full source is in <a href="https://github.com/seb-prjcts-be/vanilla.waves/blob/main/docs/waves-demos.js" target="_blank" rel="noopener">waves-demos.js</a>.</p>
 
     <div class="ex-list" style="margin-top:2.4rem;">
 
@@ -89,7 +89,7 @@
       <!-- TEXT LOADER -->
       <div class="ex-block">
         <div class="ex-head"><h3>text loader</h3><span class="ex-tag">wave · character</span></div>
-        <p class="lead">A 4×4 grid where each cell picks a glyph from a wave value. Feed it any character ramp via <code class="inl">data-text</code>. Cheap enough to run dozens at once - the canvasless loader technique.</p>
+        <p class="lead">A 4×4 grid where each cell picks a glyph from a wave value. Set <code class="inl">data-text</code> to choose the character ramp.</p>
         <div class="ex-grid">
           <div class="ex-stage" style="gap:22px;">
             <div class="wv-load" data-wv="load" data-seed="13"></div>
@@ -189,7 +189,7 @@
       <!-- RIBBONS -->
       <div class="ex-block">
         <div class="ex-head"><h3>ribbons</h3><span class="ex-tag">SVG · stacked lines · shift</span></div>
-        <p class="lead">Stacked wave lines from one shift-sampler, each row offset in phase - the field this page's hero uses. SVG is still DOM: canvasless, ink on paper, morphing through all 35 formulas.</p>
+        <p class="lead">Stacked wave lines from one shift-sampler, with each row offset in phase. The renderer draws them as SVG paths.</p>
         <div class="ex-grid">
           <div class="ex-stage" style="padding:0;">
             <div class="hero-wave" style="position:relative;opacity:1;width:100%;height:200px;" data-wv="ribbons" data-seed="3" data-rows="7"></div>
@@ -228,9 +228,7 @@
 
     </div>
 
-    <div class="callout" style="margin-top:2.4rem;">
-      <p>Done animating (e.g. content finished loading)? <code class="inl">VanillaWaves.destroy(el)</code> stops and cleans up - pass an element, a selector, a NodeList, or nothing to clear them all.</p>
-    </div>
+    <p>Call <code class="inl">VanillaWaves.destroy(el)</code> when the animation is finished. Pass an element, selector or NodeList, or omit the argument to clean up all registered elements.</p>
   
   <nav class="page-nav" aria-label="Page navigation">
     <a class="prev" href="../index.html"><span class="lbl">&larr; Previous</span><span class="ttl">Showcase</span></a>
